@@ -18,24 +18,13 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const petals = document.createElement('div');
-  petals.className = 'petals';
-  petals.style.position = 'absolute';
-  petals.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 9; i++) {
-    const petal = document.createElement('span');
-    petal.className = 'petal';
-    petal.style.cssText = `--x:${8 + i * 11}%;--duration:${12 + i % 4 * 2}s;--delay:-${i * 2}s`;
-    petals.appendChild(petal);
-  }
-  document.querySelector('.hero').appendChild(petals);
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
       });
     }, {threshold: .12});
-    document.querySelectorAll('.welcome, .section-heading, .events article, .venue-art, .venue-copy, .closing').forEach(element => {
+    document.querySelectorAll('.welcome, .families > div, .section-heading, .events article, .venue-art, .venue-copy, .closing, .countdown-section, footer, .creator-credit').forEach(element => {
       element.classList.add('reveal'); observer.observe(element);
     });
   }

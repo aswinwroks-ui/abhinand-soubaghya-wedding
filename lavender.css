@@ -47,7 +47,7 @@
 @media(min-width:701px){
  .hero{grid-template-columns:.85fr 1.15fr}
  .hero .hero-art{height:820px}
- .hero-art img{height:100%;min-height:0;width:115%;max-width:none;margin-left:-7.5%;aspect-ratio:auto;object-fit:cover;object-position:center bottom}
+ .hero-art img{height:100%;min-height:0;width:115%;max-width:none;margin-left:-7.5%;aspect-ratio:auto;object-fit:cover;object-position:center 65%}
 }
 @media(max-width:700px){
  .hero .hero-art{height:clamp(480px,145vw,620px)}

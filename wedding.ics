@@ -4,11 +4,12 @@ PRODID:-//Abhinand and Soubaghya//Wedding//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:abhinand-soubaghya-20270207@wedding.local
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261203T000000Z
+SEQUENCE:1
 DTSTART:20270207T061500Z
 DTEND:20270207T071500Z
 SUMMARY:Abhinand and Soubaghya's Wedding
-LOCATION:Puthuppanam Bhajana Madam\, Karimbanapalam
+LOCATION:Palayattayil residence\, Puthuppanam
 DESCRIPTION:Muhurtham: 11:45 AM to 12:45 PM IST. We look forward to celebrating with you.
 END:VEVENT
 END:VCALENDAR

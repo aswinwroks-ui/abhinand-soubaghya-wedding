@@ -69,6 +69,14 @@ html.envelope-active{overflow:hidden}
 @media(max-height:520px){.envelope-stage{padding:10px 12px}.envelope-object{width:min(52vh,240px);margin:24px auto 10px}.envelope-kicker{margin:0 0 10px}.envelope-title{font-size:36px}.envelope-date{margin:6px 0 12px}}
 @media(prefers-reduced-motion:reduce){#invitation-envelope *,#invitation-envelope::backdrop{animation:none!important;transition:none!important}.wedding-petals,.wedding-scroll-progress{display:none}}
 </style>
+<style id="wedding-autoscroll-styles">
+html.wedding-auto-running{scroll-behavior:auto!important}
+.wedding-auto-control{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:10;min-height:48px;display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #ddc4e2;border-radius:999px;background:#fff8f4;color:#62316e;font:500 12px 'DM Sans',Arial,sans-serif;box-shadow:0 4px 24px #40334625;cursor:pointer}
+.wedding-auto-control[hidden]{display:none}
+.wedding-auto-control[data-running="true"]{background:#63316f;color:#fff}
+@media(max-width:700px){.wedding-auto-control{bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){html.wedding-auto-running{scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <dialog id="invitation-envelope" aria-labelledby="envelope-title">
@@ -177,6 +185,7 @@ html.envelope-active{overflow:hidden}
    const heading=document.querySelector('.hero h1');
    if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
    petals();
+   document.dispatchEvent(new CustomEvent('wedding:opened',{detail:{auto:opening}}));
  }
  function openInvitation(event){
    if(opening||opened)return;
@@ -214,6 +223,65 @@ html.envelope-active{overflow:hidden}
    })},{threshold:.15});
    document.querySelectorAll(selectors).forEach(element=>observer.observe(element));
  }
+})();
+</script>
+<button type="button" id="wedding-autoscroll" class="wedding-auto-control" aria-label="Start automatic scrolling" hidden><span aria-hidden="true">↓</span><span>Auto scroll</span></button>
+<script id="wedding-autoscroll-script">
+(function(){
+ const button=document.getElementById('wedding-autoscroll');
+ const label=button.lastElementChild;
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let running=false,frame=0,timer=0,last=0,target=0,finished=false,available=false;
+ const speed=40;
+ function bottom(){return Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}
+ function render(){
+   button.hidden=!available||motion.matches;
+   button.dataset.running=String(running);
+   label.textContent=running?'Pause scroll':finished?'Replay scroll':'Auto scroll';
+   button.setAttribute('aria-label',running?'Pause automatic scrolling':finished?'Replay automatic scrolling from the top':'Start automatic scrolling');
+ }
+ function stop(){
+   clearTimeout(timer);timer=0;
+   running=false;cancelAnimationFrame(frame);frame=0;last=0;
+   document.documentElement.classList.remove('wedding-auto-running');render();
+ }
+ function step(now){
+   if(!running)return;
+   if(motion.matches||document.hidden){stop();return;}
+   if(last)target+=Math.min(now-last,64)*speed/1000;
+   last=now;
+   const max=bottom();
+   if(target>=max-1){window.scrollTo({top:max,behavior:'instant'});finished=true;stop();return;}
+   window.scrollTo({top:target,behavior:'instant'});
+   frame=requestAnimationFrame(step);
+ }
+ function start(){
+   clearTimeout(timer);timer=0;
+   if(!available||running||motion.matches||document.hidden)return;
+   document.documentElement.classList.add('wedding-auto-running');
+   if(finished||window.scrollY>=bottom()-1)window.scrollTo({top:0,behavior:'instant'});
+   finished=false;target=window.scrollY;last=0;running=true;render();
+   frame=requestAnimationFrame(step);
+ }
+ function activate(){
+   if(available)return;
+   available=true;render();
+   if(!motion.matches)timer=setTimeout(start,3000);
+ }
+ function manual(event){
+   if(event.target instanceof Element&&event.target.closest('#wedding-autoscroll,#music-control'))return;
+   if(running||timer)stop();
+ }
+ button.addEventListener('click',()=>{if(running)stop();else start();});
+ window.addEventListener('wheel',manual,{passive:true});
+ window.addEventListener('touchstart',manual,{passive:true});
+ window.addEventListener('pointerdown',manual,{passive:true});
+ window.addEventListener('keydown',event=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Tab','Escape'].includes(event.key))manual(event);});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+ motion.addEventListener('change',()=>{if(motion.matches)stop();else render();});
+ document.addEventListener('wedding:opened',event=>{if(event.detail&&event.detail.auto)activate();else{available=true;render();}});
+ const gate=document.getElementById('invitation-envelope');
+ if(!gate||!gate.open){available=true;render();}
 })();
 </script>
 </body></html>

@@ -29,8 +29,58 @@
 .music-control[data-playing="true"]{background:#63316f;color:#fff}
 @media(max-width:700px){.music-control{bottom:calc(12px + env(safe-area-inset-bottom));right:12px}}
 </style>
+<style id="wedding-motion-styles">
+/* Original lavender invitation motion; no external libraries. */
+#invitation-envelope{border:0;padding:0;margin:auto;width:min(100%,480px);max-width:100%;max-height:100%;overflow:visible;background:transparent;color:#63316f;text-align:center}
+#invitation-envelope:not([open]){display:none}
+#invitation-envelope::backdrop{background:radial-gradient(ellipse at 50% 28%,#fffaf6 0%,#f2e4f5 54%,#d5b7df 100%)}
+html.envelope-active{overflow:hidden}
+.envelope-stage{padding:22px 20px 30px;max-height:100dvh;overflow:auto}
+.envelope-kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#87548e;margin:0 0 32px}
+.envelope-object{width:min(76vw,320px);aspect-ratio:1.48;position:relative;perspective:950px;margin:36px auto 30px;isolation:isolate;filter:drop-shadow(0 16px 18px #59336324)}
+.envelope-back{position:absolute;inset:0;border-radius:5px;background:#c9a4d3;border:1px solid #b68ac5}
+.envelope-card{position:absolute;inset:8% 7% 5%;background:#fffaf6;border:1px solid #d3b5db;border-radius:3px;padding:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#733b81;z-index:1;transform-origin:center;transition:transform .8s cubic-bezier(.2,.7,.25,1) .28s}
+.envelope-card span{font-family:var(--serif);font-size:clamp(23px,7vw,38px);line-height:1.05}
+.envelope-card small{font-size:10px;letter-spacing:2px;margin-top:8px}
+.envelope-front{position:absolute;inset:0;z-index:2;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:4px;background:linear-gradient(145deg,#e3c9e9,#c4a0d0 75%,#d8b9e0);box-shadow:inset 0 0 0 1px #b68ac5}
+.envelope-front::after{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.5%,#ad80ba45 50%,transparent 50.6%),linear-gradient(-32deg,transparent 49.5%,#ad80ba45 50%,transparent 50.6%)}
+.envelope-flap{position:absolute;inset:0 0 auto;height:62%;z-index:3;background:linear-gradient(#e6cfea,#c5a0d1);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .65s ease,z-index 0s linear .33s}
+.envelope-seal{position:absolute;z-index:4;top:47%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#a96db1,#713b80);color:#fff4fc;font-family:var(--serif);font-size:24px;box-shadow:0 3px 9px #63316f55,inset 0 0 0 4px #ffffff24;transition:opacity .25s,transform .3s}
+.envelope-title{font-family:var(--serif);font-size:clamp(40px,9vw,60px);line-height:1.05;font-weight:400;margin:12px 0;color:#63316f}
+.envelope-date{font-size:12px;letter-spacing:3px;margin:12px 0 25px}
+.envelope-open-button{border:1px solid #873594;border-radius:999px;min-height:48px;background:#873594;color:#fffafc;padding:12px 28px;font:500 14px 'DM Sans',Arial,sans-serif;cursor:pointer;box-shadow:0 7px 20px #87359425}
+.envelope-hint{font-size:11px;color:#77547d;margin:12px 0 0}
+#invitation-envelope.is-opening .envelope-flap{transform:rotateX(180deg);z-index:0}
+#invitation-envelope.is-opening .envelope-seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+#invitation-envelope.is-opening .envelope-card{transform:translateY(-47%)}
+#invitation-envelope.is-opening .envelope-stage{animation:wedding-curtain .45s ease 1.05s both}
+#invitation-envelope.is-opening::backdrop{animation:wedding-backdrop .45s ease 1.05s both}
+@keyframes wedding-curtain{to{opacity:0;transform:translateY(-14px) scale(1.025)}}
+@keyframes wedding-backdrop{to{opacity:0}}
+.wedding-petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}
+.wedding-petal{position:absolute;left:var(--petal-x);top:-35px;width:var(--petal-size);height:calc(var(--petal-size)*1.55);border-radius:85% 20% 75% 25%;background:linear-gradient(120deg,#f3d6ee,#b68bce);box-shadow:inset 1px 1px 2px #fff8;opacity:0;animation:wedding-petal-fall var(--petal-time) var(--petal-delay) linear both}
+@keyframes wedding-petal-fall{0%{opacity:0;transform:translate3d(0,-15px,0) rotate(0)}12%{opacity:.7}70%{opacity:.53}100%{opacity:0;transform:translate3d(var(--petal-drift),calc(100vh + 75px),0) rotate(300deg)}}
+.wedding-scroll-progress{position:fixed;top:0;left:0;right:0;z-index:11;height:3px;background:linear-gradient(90deg,#c8a2d5,#8e329a,#e2b2d8);transform:scaleX(0);transform-origin:left;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ html.envelope-active .hero .eyebrow,html.envelope-active .hero h1,html.envelope-active .hero .invitation,html.envelope-active .hero .date,html.envelope-active .hero .button,html.envelope-active .hero .small-note,html.envelope-active .hero-art img{animation-play-state:paused}
+ .hero-art::before{content:"";position:absolute;inset:-15%;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 24% 15%,#fff5e338,transparent 55%);transform:translateY(var(--wedding-parallax,0px));transition:transform .12s linear}
+ .events article:focus-within{box-shadow:0 14px 30px #733b811c}
+}
+@media(max-height:520px){.envelope-stage{padding:10px 12px}.envelope-object{width:min(52vh,240px);margin:24px auto 10px}.envelope-kicker{margin:0 0 10px}.envelope-title{font-size:36px}.envelope-date{margin:6px 0 12px}}
+@media(prefers-reduced-motion:reduce){#invitation-envelope *,#invitation-envelope::backdrop{animation:none!important;transition:none!important}.wedding-petals,.wedding-scroll-progress{display:none}}
+</style>
 </head>
 <body>
+<dialog id="invitation-envelope" aria-labelledby="envelope-title">
+<div class="envelope-stage">
+<p class="envelope-kicker">A wedding invitation</p>
+<div class="envelope-object" aria-hidden="true"><div class="envelope-back"></div><div class="envelope-card"><span>Abhinand &amp;<br>Soubaghya</span><small>07 · 02 · 2027</small></div><div class="envelope-front"></div><div class="envelope-flap"></div><div class="envelope-seal">A&amp;S</div></div>
+<h2 class="envelope-title" id="envelope-title">Abhinand &amp; Soubaghya</h2>
+<p class="envelope-date">07 · 02 · 2027</p>
+<button type="button" class="envelope-open-button" id="envelope-open">Open invitation</button>
+<p class="envelope-hint">A little love, a little music.</p>
+</div>
+</dialog>
 <header><a class="brand" href="#home" aria-label="Abhinand and Soubaghya home">A<span>&</span>S</a><nav aria-label="Main navigation"><a href="#celebration">The celebration</a><a href="#venue">The venue</a><a class="nav-date" href="wedding.ics" download>Save the date</a></nav></header>
 <main>
 <section class="hero" id="home">
@@ -93,6 +143,77 @@
   },true);
   render(false);
   play();
+})();
+</script>
+<script id="wedding-motion-script">
+(function(){
+ const gate=document.getElementById('invitation-envelope');
+ const openButton=document.getElementById('envelope-open');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const audio=document.getElementById('wedding-audio');
+ const control=document.getElementById('music-control');
+ let opening=false, opened=false;
+ function petals(){
+   if(motion.matches)return;
+   const layer=document.createElement('div');
+   layer.className='wedding-petals';layer.setAttribute('aria-hidden','true');
+   const count=window.innerWidth<701?16:24;
+   for(let i=0;i<count;i++){
+     const p=document.createElement('span');p.className='wedding-petal';
+     p.style.setProperty('--petal-x',(3+Math.random()*94)+'%');
+     p.style.setProperty('--petal-size',(7+Math.random()*11)+'px');
+     p.style.setProperty('--petal-time',(3.3+Math.random()*1.3)+'s');
+     p.style.setProperty('--petal-delay',(Math.random()*.35)+'s');
+     p.style.setProperty('--petal-drift',(-65+Math.random()*130)+'px');
+     layer.appendChild(p);
+   }
+   document.body.appendChild(layer);setTimeout(()=>layer.remove(),5000);
+ }
+ function finish(){
+   if(opened)return;
+   opened=true;
+   if(gate.open)gate.close();
+   document.documentElement.classList.remove('envelope-active');
+   const heading=document.querySelector('.hero h1');
+   if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
+   petals();
+ }
+ function openInvitation(event){
+   if(opening||opened)return;
+   opening=true;
+   // The actual user tap gives browsers an audio playback opportunity.
+   if(event&&event.isTrusted&&audio.paused&&control)control.click();
+   if(motion.matches){finish();return;}
+   gate.classList.add('is-opening');openButton.disabled=true;
+   setTimeout(finish,1550);
+ }
+ openButton.addEventListener('click',openInvitation);
+ gate.addEventListener('cancel',event=>{event.preventDefault();finish();});
+ gate.addEventListener('close',()=>document.documentElement.classList.remove('envelope-active'));
+ if(typeof gate.showModal==='function'&&!location.hash){
+   try{document.documentElement.classList.add('envelope-active');gate.showModal();}
+   catch(error){document.documentElement.classList.remove('envelope-active');}
+ }
+ const progress=document.createElement('div');progress.className='wedding-scroll-progress';progress.setAttribute('aria-hidden','true');document.body.appendChild(progress);
+ const hero=document.querySelector('.hero-art');
+ let frame=0;
+ function paint(){
+   frame=0;if(motion.matches)return;
+   const max=document.documentElement.scrollHeight-window.innerHeight;
+   progress.style.transform='scaleX('+Math.max(0,Math.min(1,max>0?window.scrollY/max:0))+')';
+   if(hero){const rect=hero.getBoundingClientRect();if(rect.bottom>0&&rect.top<window.innerHeight)hero.style.setProperty('--wedding-parallax',Math.max(-35,Math.min(35,(window.innerHeight/2-rect.top)*.055))+'px');}
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(paint);}
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});schedule();
+ if('IntersectionObserver' in window&&Element.prototype.animate){
+   const selectors='.welcome > .eyebrow,.welcome > h2,.welcome > p:not(.eyebrow),.families > span,.section-heading > .eyebrow,.section-heading > h2,.events article > h3,.events article > .event-date,.venue-copy > h2,.venue-copy > h3,.closing > h2,.closing > p:not(.eyebrow)';
+   const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{
+     if(!entry.isIntersecting)return;observer.unobserve(entry.target);
+     if(motion.matches)return;
+     entry.target.animate([{opacity:.15,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:900,delay:Math.min(220,Array.from(entry.target.parentElement.children).indexOf(entry.target)*55),easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+   })},{threshold:.15});
+   document.querySelectorAll(selectors).forEach(element=>observer.observe(element));
+ }
 })();
 </script>
 </body></html>

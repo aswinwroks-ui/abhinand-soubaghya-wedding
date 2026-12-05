@@ -9,9 +9,6 @@ function tick() {
     const next = String(value).padStart(2, '0');
     if (digit.textContent !== next) {
       digit.textContent = next;
-      if (digit.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        digit.animate([{opacity: .4, transform: 'translateY(5px)'}, {opacity: 1, transform: 'translateY(0)'}], {duration: 350, easing: 'ease-out'});
-      }
     }
   });
   if (Date.now() >= weddingTime) document.getElementById('countdown-label').textContent = 'Celebrating our beautiful beginning';
@@ -32,8 +29,8 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 document.getElementById('share').addEventListener('click', async () => {
   const status = document.getElementById('share-status');
   try {
-    if (navigator.share) await navigator.share({title: 'Abhinand & Soubaghya · Wedding Invitation', text: 'Join us on 7 February 2027.', url: location.href});
-    else { await navigator.clipboard.writeText(location.href); status.textContent = 'Invitation link copied'; }
+    if (navigator.share) await navigator.share({title: 'Abhinand & Soubaghya · Wedding Invitation', text: 'Join us on 7 February 2027.', url: new URL(location.pathname, location.origin).href});
+    else { await navigator.clipboard.writeText(new URL(location.pathname, location.origin).href); status.textContent = 'Invitation link copied'; }
   } catch (error) { if (error.name !== 'AbortError') status.textContent = 'Copy the invitation link from your address bar to share.'; }
   setTimeout(() => { status.textContent = ''; }, 5000);
 });

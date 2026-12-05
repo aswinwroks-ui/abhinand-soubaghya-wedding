@@ -77,6 +77,7 @@ html.wedding-auto-running{scroll-behavior:auto!important}
 @media(max-width:700px){.wedding-auto-control{bottom:calc(12px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){html.wedding-auto-running{scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="lavender-dreams.css">
 </head>
 <body>
 <dialog id="invitation-envelope" aria-labelledby="envelope-title">
@@ -86,32 +87,50 @@ html.wedding-auto-running{scroll-behavior:auto!important}
 <h2 class="envelope-title" id="envelope-title">Abhinand &amp; Soubaghya</h2>
 <p class="envelope-date">07 · 02 · 2027</p>
 <button type="button" class="envelope-open-button" id="envelope-open">Open invitation</button>
-<p class="envelope-hint">A little love, a little music.</p>
+<p class="ld-guest-greeting" hidden></p><p class="envelope-hint">A little love, a little music.</p>
 </div>
 </dialog>
 <header><a class="brand" href="#home" aria-label="Abhinand and Soubaghya home">A<span>&</span>S</a><nav aria-label="Main navigation"><a href="#celebration">The celebration</a><a href="#venue">The venue</a><a class="nav-date" href="wedding.ics" download>Save the date</a></nav></header>
+<nav class="ld-chapters" aria-label="Invitation chapters"><a href="#home">Couple</a><a href="#memories">Gallery</a><a href="#journey">Journey</a><a href="#celebration">Events</a><a href="#venue">Venue</a><a href="#wishes">RSVP &amp; wishes</a><button type="button" id="ld-theme">Theme: Auto</button></nav>
 <main>
 <section class="hero" id="home">
 <div class="hero-copy">
-<p class="eyebrow">Together with our families</p>
+<p class="eyebrow">Together with our families</p><p class="ld-guest-greeting" hidden></p>
 <h1>Abhinand <span class="amp">&</span> Soubaghya</h1>
 <p class="invitation">With full hearts, we invite you to celebrate<br>the beginning of our forever.</p>
 <div class="date"><span>Sunday</span><strong>07 <i>·</i> 02 <i>·</i> 2027</strong><span>Puthuppanam, Kerala</span></div>
 <a class="button" href="#celebration">You’re invited</a>
 <p class="small-note">A day of love. A lifetime of togetherness.</p>
-</div><div class="hero-art"><img src="couple-portrait-v2.jpg" width="941" height="1672" alt="Couple portrait surrounded by lavender flowers"></div>
+</div><div class="hero-art"><img src="couple-portrait-v2.jpg" width="941" height="1672" alt="Couple portrait surrounded by lavender flowers"><span class="ld-beat-light" aria-hidden="true"></span><span class="ld-butterfly" aria-hidden="true"></span><span class="ld-butterfly ld-second" aria-hidden="true"></span></div>
 </section>
 <section class="welcome" aria-labelledby="welcome-title"><p class="eyebrow">Two hearts, one beautiful beginning</p><h2 id="welcome-title">Some days stay<br>with us forever.</h2><p>Our wedding will be one of them. As we begin this new chapter, we would be delighted to have you and your family by our side.</p><div class="families"><div><h3>Abhinand BS</h3><p>Son of Mr. Dinesh Babu P & Mrs. Sheena<br>Palayattayil, Puthuppanam</p></div><span aria-hidden="true">&</span><div><h3>Soubaghya R</h3><p>Daughter of Mr. Rajith Kumar S & Mrs. Shyni U<br>Ezhappakudi Meethal, Modakkallur, Atholi</p></div></div></section>
+<section id="memories" class="ld-scene ld-memories" aria-labelledby="ld-gallery-title">
+<p class="eyebrow">Chapter 02 · A little gallery</p><h2 id="ld-gallery-title">A portrait of forever</h2><p class="ld-intro">Two pieces of our invitation artwork, one beautiful beginning.</p>
+<div class="ld-gallery">
+<figure class="ld-polaroid"><a href="couple-portrait-v2.jpg" data-gallery="0"><img src="couple-portrait-v2.jpg" alt="Lavender wedding invitation portrait" loading="lazy" decoding="async"></a><figcaption>Lavender dreams</figcaption></figure>
+<figure class="ld-polaroid"><a href="couple-portrait.png" data-gallery="1"><img src="couple-portrait.png" alt="Original wedding portrait artwork" loading="lazy" decoding="async"></a><figcaption>Our invitation artwork</figcaption></figure>
+</div><p class="ld-note">Tap a portrait to view it in full.</p>
+</section>
+<dialog id="ld-lightbox" class="ld-dialog ld-lightbox" aria-label="Invitation artwork gallery"><div class="ld-lightbox-head"><span id="ld-gallery-count" role="status"></span><button type="button" data-close="ld-lightbox" aria-label="Close gallery">×</button></div><img id="ld-full-image" alt=""><div class="ld-lightbox-nav"><button type="button" id="ld-prev" aria-label="Previous image">←</button><span id="ld-image-caption"></span><button type="button" id="ld-next" aria-label="Next image">→</button></div></dialog>
+<section id="journey" class="ld-scene ld-journey" aria-labelledby="ld-journey-title"><p class="eyebrow">Chapter 03 · Our next chapter</p><h2 id="ld-journey-title">The road to forever</h2><p class="ld-intro">A weekend of love, family and new beginnings.</p><ol class="ld-timeline"><li><span>06 FEB 2027</span><h3>Before the big day</h3><p>Pre-wedding celebrations with our loved ones.</p></li><li><span>07 FEB 2027</span><h3>We say “forever”</h3><p>Wedding ceremony at Palayattayil residence.</p></li><li><span>11:45 AM – 12:45 PM</span><h3>The muhurtham</h3><p>A beautiful moment to share together.</p></li></ol></section>
 <section id="celebration" class="celebration"><div class="section-heading"><p class="eyebrow">Join us for the celebrations</p><h2>A weekend to remember</h2></div><div class="events"><article><p class="eyebrow">The evening before</p><h3>Pre-wedding ceremony</h3><p class="event-date">Saturday, 6 February 2027</p><div class="rule"></div><p>At our residence<br>Palayattayil, Puthuppanam</p><p class="event-note">Come share in the joy before the big day.</p></article><article class="wedding"><p class="eyebrow">The wedding day</p><h3>The wedding ceremony</h3><p class="event-date">Sunday, 7 February 2027</p><div class="rule"></div><p>Muhurtham · 11:45 AM – 12:45 PM<br>Palayattayil residence, Puthuppanam</p><a href="wedding.ics" download>Add to calendar</a></article></div></section>
 <section class="countdown-section"><p class="eyebrow" id="countdown-label">Counting the days until we say “forever”</p><div class="countdown" role="timer" aria-label="Time until the wedding"><div><strong id="days">—</strong><span>Days</span></div><b>:</b><div><strong id="hours">—</strong><span>Hours</span></div><b>:</b><div><strong id="minutes">—</strong><span>Minutes</span></div><b>:</b><div><strong id="seconds">—</strong><span>Seconds</span></div></div></section>
-<section id="venue" class="venue"><div class="venue-copy"><p class="eyebrow">Meet us here</p><h2>A place for<br>a beautiful beginning.</h2><h3>Palayattayil Residence</h3><p>Puthuppanam, Kerala</p><a class="button" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/v1vMLxX6zkPXhKWx6">Find the venue</a><p class="map-note">Opens the venue in Google Maps.</p></div></section>
-<section class="closing"><p class="eyebrow">With love, from all of us</p><h2>Your presence is<br>our greatest gift.</h2><p>We look forward to celebrating with you.</p><a class="contact" href="tel:+919446160722">For any assistance · +91 94461 60722</a><p class="compliments">With best compliments from Amal BS, family & loved ones</p></section>
+<section id="venue" class="venue"><div class="venue-copy"><p class="eyebrow">Meet us here</p><h2>A place for<br>a beautiful beginning.</h2><h3>Palayattayil Residence</h3><p>Puthuppanam, Kerala</p><a class="button" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/v1vMLxX6zkPXhKWx6">Find the venue</a><p class="map-note">Opens the venue in Google Maps.</p><div class="ld-venue-card"><svg viewBox="0 0 360 160" role="img" aria-label="Decorative illustration of a home and garden, not a navigation map"><rect width="360" height="160" rx="18" fill="#e8d9eb"/><path d="M0 117 Q85 65 180 118 T360 103 V160 H0Z" fill="#c5b6d3"/><path d="M0 143 Q85 113 155 147 T360 127 V160 H0Z" fill="#b0a9c8"/><path d="M175 160 Q188 125 180 104" stroke="#fff8f4" stroke-width="18" fill="none"/><rect x="143" y="69" width="74" height="50" rx="2" fill="#fff9f2" stroke="#9c76ad"/><path d="M134 75 L180 38 L226 75Z" fill="#80538c"/><rect x="174" y="91" width="13" height="28" fill="#9265a0"/><circle cx="91" cy="72" r="20" fill="#9582b1"/><circle cx="266" cy="87" r="25" fill="#9582b1"/><path d="M91 84V117 M266 101V129" stroke="#715c88" stroke-width="5"/><path d="M180 25 C169 25 167 12 178 10 C190 8 194 21 180 33Z" fill="#873594"/></svg><p class="ld-note">Venue illustration · not to scale. Use the verified invitation map link for directions.</p></div></div></section>
+<section id="wishes" class="ld-scene ld-wishes" aria-labelledby="ld-wishes-title"><p class="eyebrow">Chapter 06 · Send your love</p><h2 id="ld-wishes-title">A little note for us</h2><p class="ld-intro">Let our families know if you can join us, or send a heartfelt wedding wish.</p><div class="ld-form-card">
+<form id="ld-rsvp"><h3>RSVP</h3><label for="ld-rsvp-name">Your name</label><input id="ld-rsvp-name" name="name" maxlength="80" required autocomplete="name"><label for="ld-attend">Will you join us?</label><select id="ld-attend" required><option value="">Choose an answer</option><option>Joyfully attending</option><option>Unable to attend</option><option>Will confirm later</option></select><label for="ld-guests">Number attending, including you</label><input id="ld-guests" type="number" min="1" max="20" value="1" inputmode="numeric"><button type="submit" class="ld-action">Prepare RSVP message</button></form>
+<form id="ld-wish"><h3>Wedding wishes</h3><label for="ld-wish-name">Your name</label><input id="ld-wish-name" maxlength="80" required autocomplete="name"><label for="ld-wish-text">Your message</label><textarea id="ld-wish-text" maxlength="400" rows="4" required placeholder="Wishing you a lifetime of happiness…"></textarea><button type="submit" class="ld-action">Create wish card</button></form></div>
+<div id="ld-draft-panel" class="ld-draft" hidden><p class="eyebrow">Your message draft</p><p id="ld-draft-text"></p><div class="ld-actions"><a id="ld-sms" class="ld-action" href="sms:+919446160722">Open SMS to wedding contact</a><button id="ld-copy-draft" type="button" class="ld-outline">Copy message</button><button id="ld-share-draft" type="button" class="ld-outline" hidden>Share message</button></div><p id="ld-draft-status" role="status" class="ld-note"></p></div>
+<p class="ld-note">Messages are not submitted automatically. Send the draft yourself to the wedding contact. No public guestbook or attendance database is connected.</p>
+<div class="ld-private-wishes"><h3>Your wish cards</h3><p class="ld-note">Private to this browser session; not visible to other guests.</p><div id="ld-wish-cards" class="ld-wish-cards" aria-live="polite"></div></div>
+</section>
+<section class="ld-scene ld-personalize" id="personalize" aria-labelledby="ld-personal-title"><p class="eyebrow">Made for someone special</p><h2 id="ld-personal-title">Pass the love along</h2><p class="ld-intro">Create a personalized invitation link for a loved one. Their name will appear on the opening card.</p><form id="ld-personal-form"><label for="ld-guest">Guest's first name or nickname</label><input id="ld-guest" maxlength="50" required placeholder="e.g. Anu"><button type="submit" class="ld-action">Create link</button></form><div id="ld-link-panel" hidden><label for="ld-link">Personal invitation link</label><input id="ld-link" readonly><div class="ld-actions"><button id="ld-copy-link" type="button" class="ld-outline">Copy link</button><button id="ld-share-link" type="button" class="ld-outline" hidden>Share link</button></div></div><p class="ld-note">The name is included in the URL; use a first name or nickname only.</p><p id="ld-link-status" role="status" class="ld-note"></p></section>
+<section class="closing" id="finale"><div class="ld-monogram" aria-hidden="true"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><path class="ld-signature" d="M18 112 Q43 46 67 24 Q83 70 91 109 M39 81 Q62 76 96 79 M112 47 C111 9 175 16 174 46 C173 69 115 67 111 94 C107 121 166 130 180 98" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="ld-flourish" d="M20 126 Q100 110 183 126 M96 78 C83 64 106 59 108 73 C115 57 131 73 110 90" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div><p class="eyebrow">With love, from all of us</p><h2>Your presence is<br>our greatest gift.</h2><p>We look forward to celebrating with you.</p><a class="contact" href="tel:+919446160722">For any assistance · +91 94461 60722</a><p><button type="button" id="ld-finale-button" class="ld-outline">Celebrate with us ♡</button></p><p class="compliments">With best compliments from Amal BS, family & loved ones</p></section>
 </main><footer><span class="brand">A<span>&</span>S</span><p>Abhinand & Soubaghya <span>·</span> 7 February 2027</p><button id="share" type="button">Share invitation</button><span id="share-status" role="status"></span></footer>
 <p class="creator-credit" style="margin:0;padding:16px 24px 24px;text-align:center;font-size:14px;color:#725c7a">Created by Aswin Machan</p>
 <script src="script.js"></script>
 <script src="interactive.js"></script>
 <audio id="wedding-audio" src="ishq-hai.mp3" preload="auto" loop></audio>
-<button type="button" id="music-control" class="music-control" aria-label="Play wedding music" hidden><span class="music-symbol" id="music-symbol" aria-hidden="true">♫</span><span id="music-label">Tap for music</span></button>
+<button type="button" id="music-control" class="music-control" aria-label="Play wedding music" hidden><span class="music-symbol" id="music-symbol" aria-hidden="true">♫</span><span class="ld-music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="music-label">Tap for music</span></button>
 <script>
 (function(){
   const audio=document.getElementById('wedding-audio');
@@ -285,4 +304,5 @@ html.wedding-auto-running{scroll-behavior:auto!important}
  if(!gate||!gate.open){available=true;render();}
 })();
 </script>
+<script src="lavender-dreams.js"></script>
 </body></html>

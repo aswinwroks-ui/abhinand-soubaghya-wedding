@@ -103,3 +103,9 @@ body{padding-bottom:75px}
 @media(max-width:700px){.ld-scene{padding:58px 22px}.ld-gallery{gap:14px}.ld-polaroid{padding:6px 6px 0}.ld-polaroid figcaption{font-size:17px}.ld-form-card{grid-template-columns:1fr}.ld-chapters{gap:6px}.ld-chapters a,.ld-chapters button{font-size:11px;padding:5px 9px}.ld-music-bars{display:none}.ld-intro{font-size:15px}}
 @media(max-width:340px){.music-control,.wedding-auto-control{padding:9px 10px;font-size:11px;gap:5px}.ld-gallery{gap:8px}}
 @media(prefers-reduced-motion:reduce){.ld-burst,.ld-butterfly{display:none}.ld-signature,.ld-letter{animation:none!important;transform:none!important;opacity:1!important}.ld-polaroid{transform:none}.ld-music-bars i{transform:none!important}}
+
+/* Keep every chapter available on mobile; only the compact header hides its first link. */
+.ld-chapters a:first-child{display:inline-flex}
+.ld-chapters button[hidden]{display:none}
+@media(min-width:360px) and (max-width:700px){.ld-music-bars{display:inline-flex}.music-control{gap:6px;padding-inline:12px}}
+@media(max-width:359px){.ld-music-bars{display:none}}

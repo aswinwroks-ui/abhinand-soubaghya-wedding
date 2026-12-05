@@ -9,9 +9,9 @@ const guest=(new URLSearchParams(location.search).get('guest')||'').trim().slice
 if(guest){document.querySelectorAll('.ld-guest-greeting').forEach(e=>{e.textContent='Dear '+guest+', this is for you.';e.hidden=false;});$('ld-rsvp-name').value=guest;$('ld-wish-name').value=guest;}
 let chosenTheme='auto';
 function theme(){const h=new Date().getHours();const night=chosenTheme==='night'||(chosenTheme==='auto'&&(h>=19||h<6));root.dataset.ldTheme=night?'night':'day';$('ld-theme').textContent=chosenTheme==='auto'?'Theme: Auto':night?'Theme: Night':'Theme: Day';}
-theme();$('ld-theme').addEventListener('click',()=>{chosenTheme=chosenTheme==='auto'?'day':chosenTheme==='day'?'night':'auto';theme();});
+theme();$('ld-theme').hidden=false;$('ld-theme').addEventListener('click',()=>{chosenTheme=chosenTheme==='auto'?'day':chosenTheme==='day'?'night':'auto';theme();});
 async function copy(value,status){try{await navigator.clipboard.writeText(value);status.textContent='Copied.';}catch(e){status.textContent='Copy the text manually.';}}
-function share(id,callback){const button=$(id);if(typeof navigator.share!=='function')return;button.hidden=false;button.addEventListener('click',async()=>{try{await navigator.share(callback());}catch(e){if(e.name!=='AbortError'){$('ld-link-status').textContent='Sharing unavailable. Copy the message or link instead.';}}});}
+function share(id,callback){const button=$(id);if(typeof navigator.share!=='function')return;button.hidden=false;button.addEventListener('click',async()=>{try{await navigator.share(callback());}catch(e){if(e.name!=='AbortError'){$(id==='ld-share-draft'?'ld-draft-status':'ld-link-status').textContent='Sharing unavailable. Copy the message or link instead.';}}});}
 $('ld-personal-form').addEventListener('submit',event=>{event.preventDefault();const name=$('ld-guest').value.trim().slice(0,50);if(!name)return;const u=new URL(base);u.searchParams.set('guest',name);$('ld-link').value=u.href;$('ld-link-panel').hidden=false;$('ld-link-status').textContent='Your personalized link is ready.';});
 $('ld-copy-link').addEventListener('click',()=>copy($('ld-link').value,$('ld-link-status')));
 share('ld-share-link',()=>({title:'Abhinand & Soubaghya · Wedding invitation',url:$('ld-link').value}));
@@ -22,6 +22,7 @@ $('ld-rsvp').addEventListener('submit',e=>{e.preventDefault();const name=$('ld-r
 $('ld-wish').addEventListener('submit',e=>{e.preventDefault();const name=$('ld-wish-name').value.trim(),wish=$('ld-wish-text').value.trim();if(!name||!wish)return;prepare('Wedding wishes for Abhinand & Soubaghya\n'+wish+'\nWith love, '+name);const card=document.createElement('article');card.className='ld-wish-card';const p=document.createElement('p'),by=document.createElement('small');p.textContent=wish;by.textContent='— '+name;card.append(p,by);const wall=$('ld-wish-cards');wall.prepend(card);while(wall.children.length>10)wall.lastElementChild.remove();});
 $('ld-copy-draft').addEventListener('click',()=>copy(draft,$('ld-draft-status')));
 share('ld-share-draft',()=>({title:'Wedding message',text:draft}));
+['ld-rsvp','ld-wish','ld-personal-form'].forEach(id=>{$(id).hidden=false;});
 const photos=[{src:'couple-portrait-v2.jpg',title:'Lavender dreams',alt:'Lavender wedding invitation portrait'},{src:'couple-portrait.png',title:'Our invitation artwork',alt:'Original wedding portrait artwork'}];
 const lightbox=$('ld-lightbox');let index=0,startX=null;
 function showPhoto(n){index=(n+photos.length)%photos.length;const photo=photos[index];$('ld-full-image').src=photo.src;$('ld-full-image').alt=photo.alt;$('ld-gallery-count').textContent=(index+1)+' / '+photos.length;$('ld-image-caption').textContent=photo.title;}

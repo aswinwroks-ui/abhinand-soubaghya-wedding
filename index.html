@@ -160,7 +160,7 @@ html.wedding-auto-running{scroll-behavior:auto!important}
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  const audio=document.getElementById('wedding-audio');
  const control=document.getElementById('music-control');
- let opening=false, opened=false;
+ let opening=false, opened=false, keyboardOpening=false;
  function petals(){
    if(motion.matches)return;
    const layer=document.createElement('div');
@@ -183,13 +183,14 @@ html.wedding-auto-running{scroll-behavior:auto!important}
    if(gate.open)gate.close();
    document.documentElement.classList.remove('envelope-active');
    const heading=document.querySelector('.hero h1');
-   if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
+   if(heading&&keyboardOpening){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
    petals();
    document.dispatchEvent(new CustomEvent('wedding:opened',{detail:{auto:opening}}));
  }
  function openInvitation(event){
    if(opening||opened)return;
    opening=true;
+   keyboardOpening=!!(event&&event.detail===0);
    // The actual user tap gives browsers an audio playback opportunity.
    if(event&&event.isTrusted&&audio.paused&&control)control.click();
    if(motion.matches){finish();return;}
@@ -197,7 +198,7 @@ html.wedding-auto-running{scroll-behavior:auto!important}
    setTimeout(finish,1550);
  }
  openButton.addEventListener('click',openInvitation);
- gate.addEventListener('cancel',event=>{event.preventDefault();finish();});
+ gate.addEventListener('cancel',event=>{event.preventDefault();keyboardOpening=true;finish();});
  gate.addEventListener('close',()=>document.documentElement.classList.remove('envelope-active'));
  if(typeof gate.showModal==='function'&&!location.hash){
    try{document.documentElement.classList.add('envelope-active');gate.showModal();}
